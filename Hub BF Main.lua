@@ -20,14 +20,14 @@ do
     loadstring(game:HttpGet("https://raw.githubusercontent.com/scriptpastebin/Blox-Fruits/refs/heads/main/core.luau"))()
     local lib = loadstring(game:HttpGet("https://raw.githubusercontent.com/ghimireaniket31-max/Scripts/refs/heads/main/Library/raw%20(9).txt"))()
 
-    local LOGO = "rbxassetid://87008228366461"
+    local LOGO = "rbxassetid://109720783793517"
 
     v = lib:CreateWindow({
-        Title = "Zen Hub Next Gen",
-        Subtitle = "https://discord.gg/zen-hub-official-1189265387217490051",
+        Title = " Hub Next Gen",
+        Subtitle = "Lần sau nhé",
         Icon = LOGO,
         Keybind = Enum.KeyCode.LeftControl,
-        ConfigurationSaving = {FolderName = "ZenHubNextGen"},
+        ConfigurationSaving = {FolderName = "HubNextGen"},
     })
 
     pcall(function()
@@ -15733,6 +15733,6 @@ end)
 v:Notify({
     Title = "Zen Hub Next Gen",
     Content = "Zen Hub Next Gen loaded",
-    Image = "rbxassetid://87008228366461",
+    Image = "rbxassetid://109720783793517",
     Duration = 5,
 })
