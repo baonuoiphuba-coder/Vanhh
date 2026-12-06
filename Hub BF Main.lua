@@ -5299,7 +5299,7 @@ local function ZenDiscordInit(UI)
     local function notify(msg)
         pcall(function()
             v:Notify({
-                Title = "Zen Hub Next Gen",
+                Title = "Hub Next Gen",
                 Content = msg,
                 Image = LOGO,
                 Duration = 6,
@@ -5400,7 +5400,7 @@ local function ZenDiscordInit(UI)
     -- Join prompt shown after the script is executed
     local function showPrompt()
         local gui = Instance.new("ScreenGui")
-        gui.Name = "ZenHubDiscordPrompt"
+        gui.Name = "HubDiscordPrompt"
         gui.ResetOnSpawn = false
         gui.DisplayOrder = 1000
         gui.IgnoreGuiInset = true
@@ -5510,8 +5510,8 @@ end)
 -- Update Log tab (shows what changed in each script version)
 local function ZenUpdateLogInit(UI)
     local SCRIPT_VERSION = "1.4.0"
-    local VERSION_FILE = "ZenHubNextGen_last_version.txt"
-    local LOGO = "rbxassetid://87008228366461"
+    local VERSION_FILE = "HubNextGen_last_version.txt"
+    local LOGO = "rbxassetid://109720783793517"
 
     -- Newest first. To publish an update: add a new entry on top and bump SCRIPT_VERSION above.
     local LOG = {
@@ -5717,18 +5717,18 @@ local function ZenTimeInit(UI)
 end
 
 task.spawn(function()
-    local ok, err = pcall(ZenTimeInit, tbl.Info)
-    if not ok then warn("[ZenHub][Time] failed to start: " .. tostring(err)) end
+    local ok, err = pcall(TimeInit, tbl.Info)
+    if not ok then warn("[Hub][Time] failed to start: " .. tostring(err)) end
 end)
 
 -- Discord webhooks (Mirage / Full Moon / Kitsune / Fruit / Boss) - from webhooks_updated.lua
-local function ZenWebhooksInit(UI)
+local function WebhooksInit(UI)
     local Players = game:GetService("Players")
     local HttpService = game:GetService("HttpService")
     local Lighting = game:GetService("Lighting")
     local ReplicatedStorage = game:GetService("ReplicatedStorage")
 
-    local NameHub = "Zen Hub"
+    local NameHub = "Hub"
     local avatar = "https://media.discordapp.net/attachments/1191417841157689426/1191692762672803870/ZenHub.png?ex=65f96bdf&is=65e6f6df&hm=944e2f3e35798b1a59598736d940c36dd3682d68a57d3ce81ae1e804f3b5d6de&format=webp&quality=lossless&width=441&height=441&"
     local env = (type(getgenv) == "function" and getgenv()) or _G
 
@@ -5806,7 +5806,7 @@ local function ZenWebhooksInit(UI)
                     color = tonumber(0x0000FF),
                     type = "rich",
                     fields = fields,
-                    footer = { text = "Zen Hub | Webhook" },
+                    footer = { text = "Hub | Webhook" },
                     timestamp = DateTime.now():ToIsoDate(),
                 },
             },
@@ -5960,8 +5960,8 @@ local function ZenWebhooksInit(UI)
 end
 
 task.spawn(function()
-    local ok, err = pcall(ZenWebhooksInit, tbl.Misc)
-    if not ok then warn("[ZenHub][Webhooks] failed to start: " .. tostring(err)) end
+    local ok, err = pcall(WebhooksInit, tbl.Misc)
+    if not ok then warn("[Hub][Webhooks] failed to start: " .. tostring(err)) end
 end)
 
 -- Secret Quest tab (First Sea secret quest automation)
