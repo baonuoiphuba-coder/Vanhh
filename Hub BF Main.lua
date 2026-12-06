@@ -13,7 +13,7 @@ do local _={3986712514,3400936295,1616839095,2970247945,8397,1682329625} end
 -- FlowAuth target internal
 -- FlowAuth payload
 --@flowauth:fa1_7aBnwsq2K2dgXwG3sQpjCSDN
--- Zen Hub Next Gen
+-- Hub Next Gen
 local v, tbl
 
 do
@@ -15001,9 +15001,9 @@ do
     end
 
     local function wanted(state)
-        if _G.ZenCDK then return true end
-        if _G.ZenCDK_YM and YAMA_STATES[state] then return true end
-        if _G.ZenCDK_TS and TUSHITA_STATES[state] then return true end
+        if _G.CDK then return true end
+        if _G.CDK_YM and YAMA_STATES[state] then return true end
+        if _G.CDK_TS and TUSHITA_STATES[state] then return true end
         return false
     end
 
@@ -15011,11 +15011,11 @@ do
         while task.wait(0.15) do
             local ok, err = pcall(function()
                 if Settings["Auto Secret Quest"] == true then return end
-                if _G.ZenCDK or _G.ZenCDK_YM or _G.ZenCDK_TS then
+                if _G.CDK or _G.CDK_YM or _G.CDK_TS then
                     local prefer
-                    if not _G.ZenCDK then
-                        if _G.ZenCDK_YM and not _G.ZenCDK_TS then prefer = "Yama" end
-                        if _G.ZenCDK_TS and not _G.ZenCDK_YM then prefer = "Tushita" end
+                    if not _G.CDK then
+                        if _G.CDK_YM and not _G.CDK_TS then prefer = "Yama" end
+                        if _G.CDK_TS and not _G.CDK_YM then prefer = "Tushita" end
                     end
                     local state = cdkState(prefer)
                     if state == "None" then
@@ -15025,23 +15025,23 @@ do
                     else
                         say(state .. " (not selected)")
                     end
-                elseif _G.ZenAutoYama then
+                elseif _G.AutoYama then
                     autoYamaSword()
                 elseif _G.ZenAutoTushita then
                     autoTushitaSword()
                 else
-                    _G.ZenCDKState = nil
+                    _G.CDKState = nil
                 end
             end)
             if not ok then
-                warn("[ZenHub][CDK] " .. tostring(err))
+                warn("[Hub][CDK] " .. tostring(err))
                 task.wait(1)
             end
         end
     end)
 end
 
--- ===== Sea events automation (Sea Event tab / Kitsune / Frozen Dimension / island finders) =====
+-- ===== Sea events automation (Sea Event tab / Kitsune / Froa Dimension / island finders) =====
 do
     local ZONES = {
         ["Level 1"] = Vector3.new(-21998.375, 30, -682.309),
@@ -15234,14 +15234,14 @@ do
 
     -- Sea event targets --------------------------------------------------
     local KINDS = {
-        { flag = "ZenSea_Shark", names = { "Shark" }, exclude = { "Terror" }, folder = "Enemies", style = "mob" },
-        { flag = "ZenSea_Piranha", names = { "Piranha" }, folder = "Enemies", style = "mob" },
-        { flag = "ZenSea_TerrorShark", names = { "Terrorshark", "Terror Shark", "TerrorShark" }, folder = "Enemies", style = "terror" },
-        { flag = "ZenSea_MobCrew", names = { "Fish Crew Member" }, folder = "Enemies", style = "mob" },
-        { flag = "ZenSea_HCM", names = { "Haunted Crew Member" }, folder = "Enemies", style = "mob" },
-        { flag = "ZenSea_PGB", names = { "PirateGrandBrigade", "Pirate Grand Brigade", "PirateBrigade", "Pirate Brigade", "Ghost Ship" }, folder = "Enemies", style = "boat" },
-        { flag = "ZenSea_FishBoat", names = { "FishBoat" }, folder = "Enemies", style = "boat" },
-        { flag = "ZenSea_SeaBeast1", names = { "SeaBeast", "Sea Beast" }, folder = "SeaBeasts", style = "beast" },
+        { flag = "Sea_Shark", names = { "Shark" }, exclude = { "Terror" }, folder = "Enemies", style = "mob" },
+        { flag = "Sea_Piranha", names = { "Piranha" }, folder = "Enemies", style = "mob" },
+        { flag = "Sea_TerrorShark", names = { "Terrorshark", "Terror Shark", "TerrorShark" }, folder = "Enemies", style = "terror" },
+        { flag = "Sea_MobCrew", names = { "Fish Crew Member" }, folder = "Enemies", style = "mob" },
+        { flag = "Sea_HCM", names = { "Haunted Crew Member" }, folder = "Enemies", style = "mob" },
+        { flag = "Sea_PGB", names = { "PirateGrandBrigade", "Pirate Grand Brigade", "PirateBrigade", "Pirate Brigade", "Ghost Ship" }, folder = "Enemies", style = "boat" },
+        { flag = "Sea_FishBoat", names = { "FishBoat" }, folder = "Enemies", style = "boat" },
+        { flag = "aSea_SeaBeast1", names = { "SeaBeast", "Sea Beast" }, folder = "SeaBeasts", style = "beast" },
     }
 
     local function rootOf(model)
@@ -15727,12 +15727,12 @@ end
 
 task.spawn(function()
     local ok, err = pcall(SecretQuestInit, tbl.SecretQuest)
-    if not ok then warn("[ZenHub][SecretQuest] failed to start: " .. tostring(err)) end
+    if not ok then warn("[Hub][SecretQuest] failed to start: " .. tostring(err)) end
 end)
 
 v:Notify({
-    Title = "Zen Hub Next Gen",
-    Content = "Zen Hub Next Gen loaded",
+    Title = " Hub Next Gen",
+    Content = " Hub Next Gen loaded",
     Image = "rbxassetid://109720783793517",
     Duration = 5,
 })
