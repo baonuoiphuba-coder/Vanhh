@@ -14878,7 +14878,7 @@ do
                     end
                 elseif _G.AutoYama then
                     autoYamaSword()
-                elseif _G.ZenAutoTushita then
+                elseif _G.AutoTushita then
                     autoTushitaSword()
                 else
                     _G.CDKState = nil
@@ -14914,7 +14914,7 @@ do
     local lastThrottle = {}
 
     local function say(text)
-        _G.ZenSeaState = text
+        _G.SeaState = text
     end
 
     local function throttled(key, seconds)
@@ -15233,9 +15233,9 @@ do
 
     local function step()
         if anyEntityOn() and seaEventStep() then return end
-        if _G.ZenSea_Leviathan1 and leviathanStep() then return end
+        if _G.Sea_Leviathan1 and leviathanStep() then return end
 
-        if _G.ZenSea_tweenShrine then
+        if _G.Sea_tweenShrine then
             local loc = locationPart("Kitsune Island")
             if loc then
                 stopBoat()
@@ -15246,7 +15246,7 @@ do
             end
         end
 
-        if _G.ZenSea_Collect_Ember then
+        if _G.Sea_Collect_Ember then
             local template = workspace:FindFirstChild("EmberTemplate")
             local part = template and template:FindFirstChild("Part")
             if part then
@@ -15257,20 +15257,20 @@ do
             end
         end
 
-        if _G.ZenSea_Trade_Ember and throttled("trade_ember", 3) then
+        if _G.Sea_Trade_Ember and throttled("trade_ember", 3) then
             say("Trading Azure Embers")
             local remote = netRemote("RF/KitsuneStatuePray")
             if remote then pcall(function() remote:InvokeServer() end) end
         end
 
-        if _G.ZenSea_AutofindKitIs and not ISLANDS.Kitsune() then return findIsland("Kitsune") end
-        if _G.ZenSea_FindMirage and not ISLANDS.Mirage() then return findIsland("Mirage") end
-        if _G.ZenSea_Prehis_Find and not ISLANDS.Prehistoric() then return findIsland("Prehistoric") end
-        if _G.ZenSea_AutofindKitIs then findIsland("Kitsune") end
-        if _G.ZenSea_FindMirage then findIsland("Mirage") end
-        if _G.ZenSea_Prehis_Find then findIsland("Prehistoric") end
+        if _G.Sea_AutofindKitIs and not ISLANDS.Kitsune() then return findIsland("Kitsune") end
+        if _G.Sea_FindMirage and not ISLANDS.Mirage() then return findIsland("Mirage") end
+        if _G.Sea_Prehis_Find and not ISLANDS.Prehistoric() then return findIsland("Prehistoric") end
+        if _G.Sea_AutofindKitIs then findIsland("Kitsune") end
+        if _G.Sea_FindMirage then findIsland("Mirage") end
+        if _G.Sea_Prehis_Find then findIsland("Prehistoric") end
 
-        if _G.ZenSea_FrozenTP then
+        if _G.Sea_FrozenTP then
             local loc = locationPart("Frozen Dimension")
             if loc then
                 stopBoat()
@@ -15282,14 +15282,14 @@ do
             say("Frozen Dimension has not spawned")
         end
 
-        if _G.ZenSea_SailBoat_Hydra then
+        if _G.Sea_SailBoat_Hydra then
             local hydra = locationPart("Hydra Island")
             say("Driving the boat back to port")
             sailTo(hydra and hydra.Position or TIKI_OUTPOST)
             return
         end
 
-        if _G.ZenSea_SailBoats then
+        if _G.Sea_SailBoats then
             local zone = ZONES[_G.DangerSc or "Level 6"] or ZONES["Level 6"]
             say("Sailing to " .. tostring(_G.DangerSc or "Level 6"))
             sailTo(zone)
@@ -15298,7 +15298,7 @@ do
     end
 
     local function anyOn()
-        for _, key in ipairs({ "ZenSea_Leviathan1", "ZenSea_tweenShrine", "ZenSea_Collect_Ember", "ZenSea_Trade_Ember", "ZenSea_AutofindKitIs", "ZenSea_FindMirage", "ZenSea_Prehis_Find", "ZenSea_FrozenTP", "ZenSea_SailBoat_Hydra", "ZenSea_SailBoats" }) do
+        for _, key in ipairs({ "Sea_Leviathan1", "Sea_tweenShrine", "Sea_Collect_Ember", "Sea_Trade_Ember", "Sea_AutofindKitIs", "Sea_FindMirage", "Sea_Prehis_Find", "Sea_FrozenTP", "Sea_SailBoat_Hydra", "Sea_SailBoats" }) do
             if _G[key] then return true end
         end
         return anyEntityOn()
@@ -15312,18 +15312,18 @@ do
                     step()
                 else
                     if boatState.active then stopBoat() end
-                    _G.ZenSeaState = nil
+                    _G.SeaState = nil
                 end
             end)
             if not ok then
-                warn("[ZenHub][Sea] " .. tostring(err))
+                warn("[Hub][Sea] " .. tostring(err))
                 task.wait(1)
             end
         end
     end)
 end
 
--- ===== Zen Hub UI (Secret Quest tab) =====
+-- ===== Hub UI (Secret Quest tab) =====
 local function totalProgress()
     local done = CountSecretDone(GetHiddenProgress())
     local data = localPlayer:FindFirstChild("Data")
