@@ -14,6 +14,9 @@ do local _={3986712514,3400936295,1616839095,2970247945,8397,1682329625} end
 -- Hub Next Gen
 local v, tbl
 
+do
+    loadstring(game:HttpGet("https://raw.githubusercontent.com/scriptpastebin/Blox-Fruits/refs/heads/main/core.luau"))()
+    local lib = loadstring(game:HttpGet("https://raw.githubusercontent.com/ghimireaniket31-max/Scripts/refs/heads/main/Library/raw%20(9).txt"))()
 
     local LOGO = "rbxassetid://4360533321831399"
 
