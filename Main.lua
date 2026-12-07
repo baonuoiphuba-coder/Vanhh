@@ -16,9 +16,8 @@ local v, tbl
 
 do
     loadstring(game:HttpGet("https://raw.githubusercontent.com/scriptpastebin/Blox-Fruits/refs/heads/main/core.luau"))()
-    local Airflow = loadstring(game:HttpGet("https://raw.githubusercontent.com/ghimireaniket31-max/Scripts/refs/heads/main/Library/raw%20(9).txt"))()
-
-    
+    local lib = loadstring(game:HttpGet("loadstring(game:HttpGet('https://raw.githubusercontent.com/Footagesus/WindUI/refs/heads/main/main_example.lua"))()
+ 
     local LOGO = "rbxassetid://14933997009"
 
     v = lib:CreateWindow({
