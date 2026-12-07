@@ -71,6 +71,25 @@ do
             return group
         end
 
+        function api:AddSection(title)
+            if type(title) == "table" then
+                title = title.Name or title.Title
+            end
+            group = tab:Groupbox({Name = tostring(title or name)})
+            return group
+        end
+
+        local function add(method, fix)
+            api["Add" .. method] = function(self, o)
+                o = clean(o)
+                if fix then fix(o) end
+                local g = target()
+                return withSetDesc(g[method](g, o))
+            end
+        end
+
+        add("Toggle")
+        add("Button")
         add("Slider")
         add("Dropdown", function(o)
             if o.MultiSelect ~= nil then o.Multi = o.MultiSelect end
@@ -378,7 +397,7 @@ do
         Options = {"Small", "Normal", "Big"},
         Default = "Normal",
         Callback = function(arg)
-            v:SetUIScale(({Small = 0.8, Normal = 1, Big = 1.2})[arg])
+            v:SetUIScale(({Small = 0.6, Normal = 1, Big = 1.1})[arg])
         end,
     })
 
