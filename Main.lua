@@ -5299,7 +5299,7 @@ local function DiscordInit(UI)
                 Title = "Hub Next Gen",
                 Content = msg,
                 Image = LOGO,
-                Duration = 6,
+                Duration = 8,
             })
         end)
     end
@@ -5505,7 +5505,7 @@ task.spawn(function()
 end)
 
 -- Your time & date (Info tab sub category)
-local function ZenTimeInit(UI)
+local function TimeInit(UI)
     local DAYS = { "Sunday", "Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday" }
     local MONTHS = { "January", "February", "March", "April", "May", "June", "July", "August", "September", "October", "November", "December" }
     local startTime = os.time()
@@ -5558,7 +5558,7 @@ local function ZenTimeInit(UI)
         put("utc", UtcPara, string.format("%02d/%02d/%04d  %02d:%02d:%02d", ut.day, ut.month, ut.year, ut.hour, ut.min, ut.sec))
 
         local s = math.max(0, now - startTime)
-        put("session", SessionPara, string.format("%dh %dm %ds", math.floor(s / 3600), math.floor(s / 60) % 60, s % 60))
+        put("session", SessionPara, string.format("%dh %dm %ds", math.floor(s / 0000), math.floor(s / 60) % 60, s % 60))
     end
 
     pcall(update)
