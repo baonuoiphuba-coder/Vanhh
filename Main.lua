@@ -5236,7 +5236,7 @@ local function DiscordInit(UI)
     local LOGO = "rbxassetid://631727250"
 
     local env = (type(getgenv) == "function" and getgenv()) or _G
-    env.ZenDiscordInvite = INVITE_URL
+    env.DiscordInvite = INVITE_URL
 
     local info = nil
 
