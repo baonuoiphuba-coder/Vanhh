@@ -18,7 +18,7 @@ do
     loadstring(game:HttpGet("https://raw.githubusercontent.com/scriptpastebin/Blox-Fruits/refs/heads/main/core.luau"))()
     local lib = loadstring(game:HttpGet("https://raw.githubusercontent.com/ghimireaniket31-max/Scripts/refs/heads/main/Library/raw%20(9).txt"))()
 
-    local LOGO = "rbxassetid://631727250"
+    local LOGO = "rbxassetid://4360533321831399"
 
     v = lib:CreateWindow({
         Title = " Hub ",
@@ -15575,6 +15575,6 @@ end)
 v:Notify({
     Title = " Hub Next Gen",
     Content = " Hub Next Gen loaded",
-    Image = "rbxassetid://631727250",
+    Image = "rbxassetid://4360533321831399",
     Duration = 5,
 })
