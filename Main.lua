@@ -18,10 +18,10 @@ do
     loadstring(game:HttpGet("https://raw.githubusercontent.com/scriptpastebin/Blox-Fruits/refs/heads/main/core.luau"))()
     local lib = loadstring(game:HttpGet("https://raw.githubusercontent.com/ghimireaniket31-max/Scripts/refs/heads/main/Library/raw%20(9).txt"))()
 
-    local LOGO = "rbxassetid://4360533321831399"
+    local LOGO = "rbxassetid://4827060831"
 
     v = lib:CreateWindow({
-        Title = " Hub ",
+        Title = " Hub Next Gen",
         Subtitle = "Lần sau nhé",
         Icon = LOGO,
         Keybind = Enum.KeyCode.LeftControl,
@@ -391,6 +391,15 @@ do
     })
 
     WeaponDropdown = v13
+
+    tbl.Main:AddDropdown({
+        Name = "UI Scale",
+        Options = {"Small", "Normal", "Big"},
+        Default = "Normal",
+        Callback = function(arg)
+            v:SetUIScale(({Small = 0.6, Normal = 1, Big = 1.1})[arg])
+        end,
+    })
 
     tbl.Main:AddSection("Farming")
 
@@ -5224,7 +5233,7 @@ local function DiscordInit(UI)
     local INVITE_CODE = "chưa hoàn thành "
     local INVITE_URL = "https://discord.gg/" .. INVITE_CODE
     local GUILD_ID = INVITE_CODE:match("(%d+)$")
-    local LOGO = "rbxassetid://631727250"
+    local LOGO = "rbxassetid://4827060831"
 
     local env = (type(getgenv) == "function" and getgenv()) or _G
     env.DiscordInvite = INVITE_URL
@@ -15575,6 +15584,6 @@ end)
 v:Notify({
     Title = " Hub Next Gen",
     Content = " Hub Next Gen loaded",
-    Image = "rbxassetid://4360533321831399",
+    Image = "rbxassetid://4827060831",
     Duration = 5,
 })
