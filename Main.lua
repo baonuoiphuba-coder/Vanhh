@@ -5351,7 +5351,7 @@ local function DiscordInit(UI)
 
     local function applyInfo()
         if info then
-            setDesc(NamePara, tostring(info.name or "Zen Hub"))
+            setDesc(NamePara, tostring(info.name or " Hub"))
             setDesc(OnlinePara, "🟢 " .. fmt(info.online) .. " online")
             setDesc(MembersPara, info.members and (fmt(info.members) .. " members") or "N/A")
             if promptStatus and promptStatus.Parent then
