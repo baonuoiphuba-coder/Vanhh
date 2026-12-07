@@ -392,15 +392,6 @@ do
 
     WeaponDropdown = v13
 
-    tbl.Main:AddDropdown({
-        Name = "UI Scale",
-        Options = {"Small", "Normal", "Big"},
-        Default = "Normal",
-        Callback = function(arg)
-            v:SetUIScale(({Small = 0.4, Normal = 1, Big = 1})[arg])
-        end,
-    })
-
     tbl.Main:AddSection("Farming")
 
     local v14 = tbl.Main:AddToggle({
