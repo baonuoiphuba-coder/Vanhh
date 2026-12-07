@@ -21,7 +21,7 @@ do
     local LOGO = "rbxassetid://631727250"
 
     v = lib:CreateWindow({
-        Title = " Hub Next Gen",
+        Title = " Hub ",
         Subtitle = "Lần sau nhé",
         Icon = LOGO,
         Keybind = Enum.KeyCode.LeftControl,
