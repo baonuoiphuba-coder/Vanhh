@@ -18,7 +18,7 @@ do
     loadstring(game:HttpGet("https://raw.githubusercontent.com/scriptpastebin/Blox-Fruits/refs/heads/main/core.luau"))()
     local lib = loadstring(game:HttpGet("https://raw.githubusercontent.com/ghimireaniket31-max/Scripts/refs/heads/main/Library/raw%20(9).txt"))()
 
-    local LOGO = "rbxassetid://10511855986"
+    local LOGO = "rbxassetid://14933997009"
 
     v = lib:CreateWindow({
         Title = " Hub Next Gen",
@@ -5233,7 +5233,7 @@ local function DiscordInit(UI)
     local INVITE_CODE = "chưa hoàn thành "
     local INVITE_URL = "https://discord.gg/" .. INVITE_CODE
     local GUILD_ID = INVITE_CODE:match("(%d+)$")
-    local LOGO = "rbxassetid://4827060831"
+    local LOGO = "rbxassetid://14933997009"
 
     local env = (type(getgenv) == "function" and getgenv()) or _G
     env.DiscordInvite = INVITE_URL
@@ -15584,6 +15584,6 @@ end)
 v:Notify({
     Title = " Hub Next Gen",
     Content = " Hub Next Gen loaded",
-    Image = "rbxassetid://10511856020",
+    Image = "rbxassetid://14933997009",
     Duration = 5,
 })
