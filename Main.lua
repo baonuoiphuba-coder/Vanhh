@@ -5437,7 +5437,7 @@ local function DiscordInit(UI)
         end
 
         label("Join our Discord!", 12, 24, 18, Color3.fromRGB(255, 255, 255), Enum.Font.GothamBold)
-        label("Get updates, support and the latest Zen Hub news with our community.", 40, 40, 13, Color3.fromRGB(180, 184, 200))
+        label("Get updates, support and the latest Vanh Hub news with our community.", 40, 40, 13, Color3.fromRGB(180, 184, 200))
         promptStatus = label("Loading server info...", 84, 18, 12, Color3.fromRGB(120, 220, 160), Enum.Font.GothamMedium)
         applyInfo()
 
