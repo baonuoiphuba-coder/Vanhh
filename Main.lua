@@ -10,9 +10,7 @@ LRM_UserNote="\078\111\116\032\115\112\101\099\105\102\105\101\100"
 LRM_ScriptVersion="\048\046\048\046\048\046\049"
 LRM_ExecutionTrace="\102\097\049\095\055\097\066\110\119\115\113\050\075\050\100\103\088\119\071\051\115\081\112\106\067\083\068\078"
 do local _={3986712514,3400936295,1616839095,2970247945,8397,1682329625} end
--- FlowAuth target internal
--- FlowAuth payload
---@flowauth:fa1_7aBnwsq2K2dgXwG3sQpjCSDN
+
 -- Hub Next Gen
 local v, tbl
 
@@ -20,7 +18,7 @@ do
     loadstring(game:HttpGet("https://raw.githubusercontent.com/scriptpastebin/Blox-Fruits/refs/heads/main/core.luau"))()
     local lib = loadstring(game:HttpGet("https://raw.githubusercontent.com/ghimireaniket31-max/Scripts/refs/heads/main/Library/raw%20(9).txt"))()
 
-    local LOGO = "rbxassetid://109720783793517"
+    local LOGO = "rbxassetid://631727250"
 
     v = lib:CreateWindow({
         Title = " Hub Next Gen",
@@ -15733,6 +15731,6 @@ end)
 v:Notify({
     Title = " Hub Next Gen",
     Content = " Hub Next Gen loaded",
-    Image = "rbxassetid://109720783793517",
+    Image = "rbxassetid://631727250",
     Duration = 5,
 })
