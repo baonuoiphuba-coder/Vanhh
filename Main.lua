@@ -397,7 +397,7 @@ do
         Options = {"Small", "Normal", "Big"},
         Default = "Normal",
         Callback = function(arg)
-            v:SetUIScale(({Small = 0.6, Normal = 1, Big = 1.1})[arg])
+            v:SetUIScale(({Small = 0.4, Normal = 1, Big = 1})[arg])
         end,
     })
 
