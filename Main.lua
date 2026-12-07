@@ -16,6 +16,7 @@ local v, tbl
 
 do
     loadstring(game:HttpGet("https://raw.githubusercontent.com/scriptpastebin/Blox-Fruits/refs/heads/main/core.luau"))()
+    local lib = loadstring(game:HttpGet("https://github.com/biggaboy212/Maclib/releases/latest/download/maclib.txt"))()
     
     local LOGO = "rbxassetid://14933997009"
 
