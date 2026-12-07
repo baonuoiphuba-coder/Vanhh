@@ -5226,15 +5226,15 @@ local v18 = tbl.Misc:AddToggle({
 iceWalk = v18
 
 -- Discord community: live server info (Info tab) + join prompt after execution
-local function ZenDiscordInit(UI)
+local function DiscordInit(UI)
     local Players = game:GetService("Players")
     local HttpService = game:GetService("HttpService")
     local TweenService = game:GetService("TweenService")
 
-    local INVITE_CODE = "zen-hub-official-1189265387217490051"
+    local INVITE_CODE = "chưa hoàn thành "
     local INVITE_URL = "https://discord.gg/" .. INVITE_CODE
     local GUILD_ID = INVITE_CODE:match("(%d+)$")
-    local LOGO = "rbxassetid://87008228366461"
+    local LOGO = "rbxassetid://631727250"
 
     local env = (type(getgenv) == "function" and getgenv()) or _G
     env.ZenDiscordInvite = INVITE_URL
@@ -5359,7 +5359,7 @@ local function ZenDiscordInit(UI)
                     .. (info.members and ("  •  " .. fmt(info.members) .. " members") or "")
             end
         else
-            setDesc(NamePara, "Zen Hub")
+            setDesc(NamePara, " Hub")
             setDesc(OnlinePara, "Could not load live info right now")
             setDesc(MembersPara, "N/A")
         end
@@ -5501,15 +5501,15 @@ local function ZenDiscordInit(UI)
 end
 
 task.spawn(function()
-    local ok, err = pcall(ZenDiscordInit, tbl.Info)
-    if not ok then warn("[ZenHub][Discord] failed to start: " .. tostring(err)) end
+    local ok, err = pcall(DiscordInit, tbl.Info)
+    if not ok then warn("[Hub][Discord] failed to start: " .. tostring(err)) end
 end)
 
 -- Update Log tab (shows what changed in each script version)
-local function ZenUpdateLogInit(UI)
+local function UpdateLogInit(UI)
     local SCRIPT_VERSION = "1.4.0"
     local VERSION_FILE = "HubNextGen_last_version.txt"
-    local LOGO = "rbxassetid://109720783793517"
+    local LOGO = "rbxassetid://631727250"
 
     -- Newest first. To publish an update: add a new entry on top and bump SCRIPT_VERSION above.
     local LOG = {
@@ -5635,10 +5635,10 @@ local function ZenUpdateLogInit(UI)
             task.wait(4)
             pcall(function()
                 v:Notify({
-                    Title = "Zen Hub Next Gen updated",
+                    Title = "Hub Next Gen updated",
                     Content = (lastSeen and ("Updated to v" .. SCRIPT_VERSION) or ("Welcome to v" .. SCRIPT_VERSION)) .. ". Check the Update Log tab to see what's new.",
                     Image = LOGO,
-                    Duration = 8,
+                    Duration = 6,
                 })
             end)
         end)
@@ -5648,7 +5648,7 @@ end
 
 task.spawn(function()
     local ok, err = pcall(ZenUpdateLogInit, tbl.UpdateLog)
-    if not ok then warn("[ZenHub][UpdateLog] failed to start: " .. tostring(err)) end
+    if not ok then warn("[Hub][UpdateLog] failed to start: " .. tostring(err)) end
 end)
 
 -- Your time & date (Info tab sub category)
