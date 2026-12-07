@@ -16,7 +16,8 @@ local v, tbl
 
 do
     loadstring(game:HttpGet("https://raw.githubusercontent.com/scriptpastebin/Blox-Fruits/refs/heads/main/core.luau"))()
-    local WindUI = loadstring(game:HttpGet("https://github.com"))()
+    local Airflow = loadstring(game:HttpGet("https://raw.githubusercontent.com/PookiePepelsss/Airflow-UI/refs/heads/main/Source.luau"))()
+
     
     local LOGO = "rbxassetid://14933997009"
 
